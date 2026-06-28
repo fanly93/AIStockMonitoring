@@ -1,0 +1,10 @@
+[mcp_servers.advanced-deepresearch-mcp-codex]
+command = "bash"
+args = ["-lc", "set -a; source /Users/tanglin/Resources/.env; set +a; export ADVANCED_DEEPRESEARCH_API_KEY=\"${ADVANCED_DEEPRESEARCH_API_KEY:-${OPENROUTER_API_KEY:-}}\"; exec uv run --project /Users/tanglin/Resources/mcps/mcp/advanced-deepresearch-mcp-codex advanced-deepresearch-mcp-codex"]
+startup_timeout_sec = 30
+tool_timeout_sec = 120
+
+[mcp_servers.advanced-deepresearch-mcp-codex.env]
+ADVANCED_DEEPRESEARCH_API_URL = "https://openrouter.ai/api/v1"
+ADVANCED_DEEPRESEARCH_MODEL = "x-ai/grok-4.20"
+ADVANCED_DEEPRESEARCH_PROVIDER = "openrouter"
