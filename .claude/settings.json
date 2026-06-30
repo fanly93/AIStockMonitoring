@@ -1,0 +1,22 @@
+{
+  "model": "glm-5.2",
+  "alwaysThinkingEnabled": true,
+  "skipDangerousModePermissionPrompt": true,
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/sync-worktree-includes.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
